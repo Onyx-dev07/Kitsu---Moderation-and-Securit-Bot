@@ -16,7 +16,7 @@ export function App() {
   const [activeModal, setActiveModal] = useState<ModalType>(null);
 
   return (
-    <div className="min-h-screen bg-[#171717] text-[#F2F0ED]">
+    <div className="min-h-dvh bg-[#171717] text-[#F2F0ED]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#E9A16B] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#171717]"

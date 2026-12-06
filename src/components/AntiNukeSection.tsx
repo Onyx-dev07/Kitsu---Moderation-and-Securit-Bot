@@ -7,9 +7,9 @@ export function AntiNukeSection() {
     <section
       id="antinuke"
       aria-labelledby="antinuke-heading"
-      className="border-b border-[#373532] bg-[#1E1E1E] py-20 sm:py-28"
+      className="border-b border-[#373532] bg-[#1E1E1E] py-16 sm:py-28"
     >
-      <div className="mx-auto max-w-[1200px] px-6 lg:px-10">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-10">
         {/* Top reversed asymmetric split */}
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left transparent Kitsu logo on clean architectural ash canvas */}

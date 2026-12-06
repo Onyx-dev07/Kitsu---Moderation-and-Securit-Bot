@@ -32,10 +32,20 @@
     font-family: var(--font-sans);
     letter-spacing: 0.005em;
     scroll-padding-top: 5.25rem;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
     overflow-x: clip;
+  }
+
+  a,
+  button,
+  input,
+  [role="tab"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 
   h1, h2, h3, h4 {
@@ -47,6 +57,17 @@
     outline: 2px solid #E9A16B;
     outline-offset: 2px;
   }
+}
+
+/* Smooth horizontal touch scrolling without ugly scrollbars on mobile/iOS */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Subtle dot grid texture for architectural depth without heavy gradients */

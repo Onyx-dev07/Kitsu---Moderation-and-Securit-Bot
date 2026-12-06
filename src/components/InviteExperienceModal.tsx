@@ -142,7 +142,7 @@ export function InviteExperienceModal({ open, onClose }: InviteExperienceModalPr
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D0D0D]/85 p-4 backdrop-blur-sm sm:p-6"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-[#0D0D0D]/85 p-0 backdrop-blur-sm sm:items-center sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="invite-experience-title"
@@ -151,14 +151,14 @@ export function InviteExperienceModal({ open, onClose }: InviteExperienceModalPr
           }}
         >
           <motion.div
-            initial={{ opacity: 0, y: 12, scale: 0.985 }}
+            initial={{ opacity: 0, y: 16, scale: 0.99 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.985 }}
+            exit={{ opacity: 0, y: 12, scale: 0.99 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg border border-[#373532] bg-[#1E1E1E] text-[#F2F0ED]"
+            className="relative max-h-[92dvh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-t-2xl border border-[#373532] bg-[#1E1E1E] text-[#F2F0ED] sm:max-h-[90dvh] sm:rounded-lg"
           >
             {/* Top visual crest banner */}
-            <div className="relative overflow-hidden border-b border-[#373532] bg-[#171717] px-6 py-7 sm:px-8">
+            <div className="relative overflow-hidden border-b border-[#373532] bg-[#171717] px-5 py-6 sm:px-8 sm:py-7">
               <div
                 aria-hidden="true"
                 className="kitsu-grid-bg pointer-events-none absolute inset-0 opacity-45"
@@ -173,9 +173,9 @@ export function InviteExperienceModal({ open, onClose }: InviteExperienceModalPr
               />
 
               <div className="relative flex items-start justify-between gap-4">
-                <div className="flex items-center gap-4">
-                  <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border border-[#373532] bg-[#1E1E1E]">
-                    <KitsuMark className="h-9 w-9" />
+                <div className="flex items-center gap-3.5 sm:gap-4">
+                  <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-[#373532] bg-[#1E1E1E] sm:h-14 sm:w-14">
+                    <KitsuMark className="h-8 w-8 sm:h-9 sm:w-9" />
                   </div>
                   <div>
                     <p className="text-xs font-medium text-[#E9A16B]">
@@ -183,7 +183,7 @@ export function InviteExperienceModal({ open, onClose }: InviteExperienceModalPr
                     </p>
                     <h2
                       id="invite-experience-title"
-                      className="mt-1 font-display text-xl font-semibold tracking-tight text-[#F2F0ED] sm:text-2xl"
+                      className="mt-1 font-display text-lg font-semibold tracking-tight text-[#F2F0ED] sm:text-2xl"
                     >
                       Bring Kitsu to Your Community
                     </h2>
@@ -194,7 +194,7 @@ export function InviteExperienceModal({ open, onClose }: InviteExperienceModalPr
                   type="button"
                   onClick={onClose}
                   aria-label="Close invite experience"
-                  className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#373532] bg-[#262626] text-[#A5A19B] transition-colors duration-150 hover:bg-[#2D2D2D] hover:text-[#F2F0ED]"
+                  className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#373532] bg-[#262626] text-[#A5A19B] transition-colors duration-150 hover:bg-[#2D2D2D] hover:text-[#F2F0ED]"
                 >
                   <X className="h-4 w-4" strokeWidth={1.75} />
                 </button>
@@ -202,7 +202,7 @@ export function InviteExperienceModal({ open, onClose }: InviteExperienceModalPr
             </div>
 
             {/* Body */}
-            <div className="p-6 sm:p-8">
+            <div className="px-5 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-8">
               {step === 'preview' ? (
                 <div className="space-y-7">
                   {/* Interactive first-minute starter command selector */}
@@ -220,7 +220,7 @@ export function InviteExperienceModal({ open, onClose }: InviteExperienceModalPr
                       <div
                         role="tablist"
                         aria-label="Server focus"
-                        className="flex items-center gap-1 rounded-md border border-[#373532] bg-[#171717] p-1 self-start"
+                        className="no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto rounded-md border border-[#373532] bg-[#171717] p-1 self-stretch sm:self-start"
                       >
                         {FOCUS_PRESETS.map((preset) => {
                           const active = preset.key === focusKey;
@@ -231,7 +231,7 @@ export function InviteExperienceModal({ open, onClose }: InviteExperienceModalPr
                               type="button"
                               aria-selected={active}
                               onClick={() => setFocusKey(preset.key)}
-                              className={`cursor-pointer rounded px-2.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                              className={`min-h-[40px] sm:min-h-0 cursor-pointer rounded px-3 py-2 sm:px-2.5 sm:py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
                                 active
                                   ? 'bg-[#382B22] text-[#E9A16B]'
                                   : 'text-[#A5A19B] hover:text-[#F2F0ED]'
@@ -321,12 +321,12 @@ export function InviteExperienceModal({ open, onClose }: InviteExperienceModalPr
                     </dl>
                   </div>
 
-                  {/* Footer action row */}
+                    {/* Footer action row */}
                   <div className="flex flex-col-reverse gap-3 border-t border-[#373532] pt-5 sm:flex-row sm:items-center sm:justify-between">
                     <button
                       type="button"
                       onClick={() => handleCopy('invite-url', KITSU_INVITE_URL)}
-                      className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-md border border-[#373532] bg-[#262626] px-4 py-2.5 text-xs font-medium text-[#F2F0ED] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#2D2D2D]"
+                      className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-[#373532] bg-[#262626] px-4 py-2.5 text-xs font-medium text-[#F2F0ED] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#2D2D2D] sm:min-h-[44px] sm:w-auto"
                     >
                       {copiedId === 'invite-url' ? (
                         <>
@@ -344,7 +344,7 @@ export function InviteExperienceModal({ open, onClose }: InviteExperienceModalPr
                     <button
                       type="button"
                       onClick={() => setStep('ready')}
-                      className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-md bg-[#E9A16B] px-6 py-2.5 text-sm font-semibold text-[#171717] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#F0B487]"
+                      className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#E9A16B] px-6 py-2.5 text-sm font-semibold text-[#171717] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#F0B487] sm:min-h-[44px] sm:w-auto"
                     >
                       <span>Proceed to Discord Invite</span>
                       <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
@@ -353,7 +353,7 @@ export function InviteExperienceModal({ open, onClose }: InviteExperienceModalPr
                 </div>
               ) : (
                 <div className="space-y-6 py-2">
-                  <div className="rounded-md border border-[#373532] bg-[#171717] p-6 text-center">
+                  <div className="rounded-md border border-[#373532] bg-[#171717] p-5 text-center sm:p-6">
                     <div className="mx-auto flex h-12 w-12 items-center justify-center">
                       <KitsuMark className="h-10 w-10" />
                     </div>
@@ -369,12 +369,12 @@ export function InviteExperienceModal({ open, onClose }: InviteExperienceModalPr
                       in your server.
                     </p>
 
-                    <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                    <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
                       <a
                         href={KITSU_INVITE_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-[#E9A16B] px-6 py-3 text-sm font-semibold text-[#171717] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#F0B487]"
+                        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md bg-[#E9A16B] px-6 py-3 text-sm font-semibold text-[#171717] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#F0B487] sm:min-h-[46px] sm:w-auto"
                       >
                         <span>Open Discord Authorization</span>
                         <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
@@ -383,7 +383,7 @@ export function InviteExperienceModal({ open, onClose }: InviteExperienceModalPr
                       <button
                         type="button"
                         onClick={() => setStep('preview')}
-                        className="inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-md border border-[#373532] bg-[#262626] px-5 py-3 text-xs font-medium text-[#F2F0ED] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#2D2D2D]"
+                        className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center rounded-md border border-[#373532] bg-[#262626] px-5 py-3 text-xs font-medium text-[#F2F0ED] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#2D2D2D] sm:min-h-[46px] sm:w-auto"
                       >
                         Back to Starter Commands
                       </button>

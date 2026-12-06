@@ -5,9 +5,9 @@ export function HowItWorks() {
     <section
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      className="border-b border-[#373532] bg-[#1E1E1E] py-20 sm:py-28"
+      className="border-b border-[#373532] bg-[#1E1E1E] py-16 sm:py-28"
     >
-      <div className="mx-auto max-w-[1200px] px-6 lg:px-10">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-10">
         <div className="max-w-2xl">
           <p className="text-sm font-medium text-[#E9A16B]">How it works</p>
           <h2

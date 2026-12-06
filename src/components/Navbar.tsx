@@ -24,8 +24,13 @@ export function Navbar({ onOpenModal }: NavbarProps) {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMobileOpen(false);
     };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [mobileOpen]);
 
   const handleModalNav = (modal: Exclude<ModalType, null>) => {
@@ -41,7 +46,7 @@ export function Navbar({ onOpenModal }: NavbarProps) {
           : 'bg-[#171717] border-b border-transparent'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-8 px-6 lg:px-10">
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-8 pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] sm:px-6 lg:px-10">
         {/* Zone 1: Brand lockup (single-line) */}
         <a
           href="#home"
@@ -112,59 +117,66 @@ export function Navbar({ onOpenModal }: NavbarProps) {
         </div>
       </div>
 
-      {/* Mobile navigation sheet */}
+      {/* Mobile navigation sheet + backdrop */}
       {mobileOpen && (
-        <nav
-          aria-label="Mobile navigation"
-          className="md:hidden border-t border-[#373532] bg-[#1E1E1E] px-6 py-5"
-        >
-          <div className="flex flex-col gap-1 text-base text-[#F2F0ED]">
-            <a
-              href="#home"
-              onClick={() => setMobileOpen(false)}
-              className="flex min-h-[44px] items-center border-b border-[#373532]/60 py-2 text-[#F2F0ED] hover:text-[#E9A16B] transition-colors"
-            >
-              Home
-            </a>
-            <a
-              href="#features"
-              onClick={() => setMobileOpen(false)}
-              className="flex min-h-[44px] items-center border-b border-[#373532]/60 py-2 text-[#F2F0ED] hover:text-[#E9A16B] transition-colors"
-            >
-              Features
-            </a>
-            <a
-              href="#commands"
-              onClick={() => setMobileOpen(false)}
-              className="flex min-h-[44px] items-center border-b border-[#373532]/60 py-2 text-[#F2F0ED] hover:text-[#E9A16B] transition-colors"
-            >
-              Commands
-            </a>
-            <button
-              type="button"
-              onClick={() => handleModalNav('docs')}
-              className="flex min-h-[44px] cursor-pointer items-center border-b border-[#373532]/60 py-2 text-left text-[#F2F0ED] hover:text-[#E9A16B] transition-colors"
-            >
-              Documentation
-            </button>
-            <button
-              type="button"
-              onClick={() => handleModalNav('support')}
-              className="flex min-h-[44px] cursor-pointer items-center py-2 text-left text-[#F2F0ED] hover:text-[#E9A16B] transition-colors"
-            >
-              Support
-            </button>
-          </div>
-          <div className="mt-4 pt-2">
-            <button
-              type="button"
-              onClick={() => handleModalNav('invite')}
-              className="flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-md bg-[#E9A16B] px-5 py-2.5 text-sm font-semibold text-[#171717] transition-colors duration-150 hover:bg-[#F0B487]"
-            >
-              Invite Kitsu
-            </button>
-          </div>
-        </nav>
+        <>
+          <div
+            aria-hidden="true"
+            onClick={() => setMobileOpen(false)}
+            className="fixed inset-x-0 top-16 bottom-0 z-30 bg-[#0D0D0D]/70 backdrop-blur-xs md:hidden"
+          />
+          <nav
+            aria-label="Mobile navigation"
+            className="relative z-40 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-[#373532] bg-[#1E1E1E] pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:hidden"
+          >
+            <div className="flex flex-col gap-1 text-base text-[#F2F0ED]">
+              <a
+                href="#home"
+                onClick={() => setMobileOpen(false)}
+                className="flex min-h-[46px] items-center border-b border-[#373532]/60 py-2.5 text-[#F2F0ED] hover:text-[#E9A16B] transition-colors"
+              >
+                Home
+              </a>
+              <a
+                href="#features"
+                onClick={() => setMobileOpen(false)}
+                className="flex min-h-[46px] items-center border-b border-[#373532]/60 py-2.5 text-[#F2F0ED] hover:text-[#E9A16B] transition-colors"
+              >
+                Features
+              </a>
+              <a
+                href="#commands"
+                onClick={() => setMobileOpen(false)}
+                className="flex min-h-[46px] items-center border-b border-[#373532]/60 py-2.5 text-[#F2F0ED] hover:text-[#E9A16B] transition-colors"
+              >
+                Commands
+              </a>
+              <button
+                type="button"
+                onClick={() => handleModalNav('docs')}
+                className="flex min-h-[46px] cursor-pointer items-center border-b border-[#373532]/60 py-2.5 text-left text-[#F2F0ED] hover:text-[#E9A16B] transition-colors"
+              >
+                Documentation
+              </button>
+              <button
+                type="button"
+                onClick={() => handleModalNav('support')}
+                className="flex min-h-[46px] cursor-pointer items-center py-2.5 text-left text-[#F2F0ED] hover:text-[#E9A16B] transition-colors"
+              >
+                Support
+              </button>
+            </div>
+            <div className="mt-4 pt-2">
+              <button
+                type="button"
+                onClick={() => handleModalNav('invite')}
+                className="flex min-h-[48px] w-full cursor-pointer items-center justify-center rounded-md bg-[#E9A16B] px-5 py-3 text-sm font-semibold text-[#171717] transition-colors duration-150 hover:bg-[#F0B487]"
+              >
+                Invite Kitsu
+              </button>
+            </div>
+          </nav>
+        </>
       )}
     </header>
   );

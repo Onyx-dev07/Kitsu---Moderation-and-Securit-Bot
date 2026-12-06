@@ -54,7 +54,7 @@ export function Hero({ onInvite }: HeroProps) {
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#171717] to-transparent" />
       </div>
 
-      <div className="relative mx-auto max-w-[1200px] px-6 py-16 sm:py-24 lg:px-10 lg:py-28">
+      <div className="relative mx-auto max-w-[1200px] pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] py-12 sm:px-6 sm:py-24 lg:px-10 lg:py-28">
         <div className="max-w-2xl">
           {/* Clean unboxed metadata lead-in */}
           <p className="flex flex-wrap items-center gap-2.5 text-sm font-medium text-[#E9A16B]">
@@ -65,21 +65,21 @@ export function Hero({ onInvite }: HeroProps) {
             <span>AutoMod</span>
           </p>
 
-          <h1 className="mt-5 font-display text-[clamp(2.35rem,4.4vw,3.8rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-[#F2F0ED]">
+          <h1 className="mt-4 font-display text-[clamp(2.15rem,4.4vw,3.8rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-[#F2F0ED] sm:mt-5">
             Your Discord. Your Rules. Your Protection.
           </h1>
 
-          <p className="mt-6 max-w-[54ch] text-base leading-[1.7] text-[#A5A19B] sm:text-[1.0625rem]">
+          <p className="mt-5 max-w-[54ch] text-base leading-[1.68] text-[#A5A19B] sm:mt-6 sm:text-[1.0625rem]">
             Meet Kitsu — your all-in-one Discord companion for smarter moderation,
             advanced server protection, and automated security. Keep your community
             organized, protected, and under control.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-4">
+          <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             <button
               type="button"
               onClick={onInvite}
-              className="inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-md bg-[#E9A16B] px-6 py-3 text-sm font-semibold text-[#171717] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#F0B487]"
+              className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#E9A16B] px-6 py-3 text-sm font-semibold text-[#171717] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#F0B487] sm:min-h-[46px] sm:w-auto"
             >
               <span>Invite Kitsu</span>
               <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
@@ -87,7 +87,7 @@ export function Hero({ onInvite }: HeroProps) {
 
             <a
               href="#features"
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md border border-[#373532] bg-[#1E1E1E]/95 px-6 py-3 text-sm font-medium text-[#F2F0ED] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#262626] hover:border-[#4A4743]"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md border border-[#373532] bg-[#1E1E1E]/95 px-6 py-3 text-sm font-medium text-[#F2F0ED] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#262626] hover:border-[#4A4743] sm:min-h-[46px] sm:w-auto"
             >
               <span>Explore Features</span>
               <ArrowDownRight className="h-4 w-4 text-[#A5A19B]" strokeWidth={1.75} />
@@ -95,9 +95,9 @@ export function Hero({ onInvite }: HeroProps) {
           </div>
 
           {/* Mobile inline Naruto artwork centered in the soft-orange glow */}
-          <div className="mt-10 overflow-hidden rounded-lg border border-[#373532] bg-[#1E1E1E] pt-6 md:hidden">
+          <div className="mt-8 overflow-hidden rounded-lg border border-[#373532] bg-[#1E1E1E] pt-5 md:hidden">
             <div
-              className="relative flex justify-center px-6"
+              className="relative flex justify-center px-4"
               style={{
                 background:
                   'radial-gradient(circle at 50% 45%, rgba(233, 161, 107, 0.28) 0%, rgba(30, 30, 30, 0) 70%)',
@@ -108,13 +108,13 @@ export function Hero({ onInvite }: HeroProps) {
                 alt="Naruto artwork for Kitsu"
                 fallbackLabel="Kitsu"
                 eager
-                className="max-h-72 w-auto object-contain"
+                className="max-h-64 w-auto object-contain sm:max-h-72"
               />
             </div>
           </div>
 
           {/* Quiet unboxed capability summary row */}
-          <div className="mt-10 border-t border-[#373532] pt-5 sm:mt-14">
+          <div className="mt-8 border-t border-[#373532] pt-5 sm:mt-14">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-[#A5A19B]">
               <span>Prefix (,) &amp; slash (/) commands</span>
               <span aria-hidden="true" className="hidden sm:inline text-[#77736E]">·</span>

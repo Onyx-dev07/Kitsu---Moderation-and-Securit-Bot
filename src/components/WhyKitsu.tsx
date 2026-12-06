@@ -5,9 +5,9 @@ export function WhyKitsu() {
     <section
       id="why-kitsu"
       aria-labelledby="why-kitsu-heading"
-      className="border-b border-[#373532] bg-[#1E1E1E] py-20 sm:py-28"
+      className="border-b border-[#373532] bg-[#1E1E1E] py-16 sm:py-28"
     >
-      <div className="mx-auto max-w-[1200px] px-6 lg:px-10">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left editorial column */}
           <div className="lg:col-span-4">

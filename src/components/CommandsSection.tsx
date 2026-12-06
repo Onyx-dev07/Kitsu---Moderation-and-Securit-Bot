@@ -81,9 +81,9 @@ export function CommandsSection() {
     <section
       id="commands"
       aria-labelledby="commands-heading"
-      className="border-b border-[#373532] bg-[#171717] py-20 sm:py-28"
+      className="border-b border-[#373532] bg-[#171717] py-16 sm:py-28"
     >
-      <div className="mx-auto max-w-[1200px] px-6 lg:px-10">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-10">
         {/* Header row */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
@@ -111,7 +111,7 @@ export function CommandsSection() {
           <div
             role="tablist"
             aria-label="Command categories"
-            className="flex items-center gap-1 overflow-x-auto rounded-md border border-[#373532] bg-[#1E1E1E] p-1"
+            className="no-scrollbar flex items-center gap-1 overflow-x-auto rounded-md border border-[#373532] bg-[#1E1E1E] p-1"
           >
             {COMMAND_CATEGORIES.map((category) => {
               const isActive = category === activeCategory;
@@ -122,7 +122,7 @@ export function CommandsSection() {
                   type="button"
                   aria-selected={isActive}
                   onClick={() => setActiveCategory(category)}
-                  className={`inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded px-3.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                  className={`inline-flex min-h-[42px] sm:min-h-[38px] cursor-pointer items-center gap-1.5 rounded px-3.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
                     isActive
                       ? 'bg-[#382B22] text-[#E9A16B]'
                       : 'text-[#A5A19B] hover:text-[#F2F0ED]'
@@ -152,18 +152,22 @@ export function CommandsSection() {
             />
             <input
               id="command-search"
-              type="text"
+              type="search"
+              enterKeyHint="search"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search commands or keywords..."
-              className="h-11 w-full rounded-md border border-[#373532] bg-[#1E1E1E] pl-10 pr-10 text-sm text-[#F2F0ED] placeholder:text-[#77736E] transition-colors duration-150 focus:border-[#E9A16B] focus:outline-none"
+              className="h-12 w-full appearance-none rounded-md border border-[#373532] bg-[#1E1E1E] pl-10 pr-11 text-base text-[#F2F0ED] placeholder:text-[#77736E] transition-colors duration-150 focus:border-[#E9A16B] focus:outline-none sm:h-11 sm:text-sm"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label="Clear search"
-                className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded text-[#A5A19B] transition-colors hover:text-[#F2F0ED]"
+                className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded text-[#A5A19B] transition-colors hover:text-[#F2F0ED]"
               >
                 <X className="h-4 w-4" strokeWidth={1.75} />
               </button>
@@ -217,7 +221,7 @@ export function CommandsSection() {
                           className={`inline-flex items-center gap-1 text-[11px] transition-opacity duration-150 ${
                             isCopied
                               ? 'text-[#E9A16B] opacity-100'
-                              : 'text-[#A5A19B] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'
+                              : 'text-[#A5A19B] opacity-75 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100'
                           }`}
                         >
                           {isCopied ? (

@@ -14,9 +14,9 @@ export function ModerationSection() {
     <section
       id="features"
       aria-labelledby="moderation-heading"
-      className="border-b border-[#373532] bg-[#171717] py-20 sm:py-28"
+      className="border-b border-[#373532] bg-[#171717] py-16 sm:py-28"
     >
-      <div className="mx-auto max-w-[1200px] px-6 lg:px-10">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left editorial copy & hairline feature index */}
           <div className="lg:col-span-6">
@@ -53,14 +53,14 @@ export function ModerationSection() {
 
           {/* Right Discord-style command & moderation log preview */}
           <div className="lg:col-span-6 lg:sticky lg:top-24">
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-3">
+            <div className="flex flex-col gap-2.5 pb-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
               <span className="text-xs font-medium text-[#A5A19B]">
                 Discord preview
               </span>
               <div
                 role="tablist"
                 aria-label="Moderation preview examples"
-                className="flex items-center gap-1 rounded-md border border-[#373532] bg-[#1E1E1E] p-1"
+                className="no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto rounded-md border border-[#373532] bg-[#1E1E1E] p-1"
               >
                 {MOD_PREVIEW_SCENARIOS.map((item) => {
                   const isActive = item.id === scenario.id;
@@ -71,7 +71,7 @@ export function ModerationSection() {
                       type="button"
                       aria-selected={isActive}
                       onClick={() => setSelectedId(item.id)}
-                      className={`cursor-pointer rounded px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                      className={`min-h-[40px] sm:min-h-0 cursor-pointer rounded px-3.5 py-2 sm:px-3 sm:py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
                         isActive
                           ? 'bg-[#382B22] text-[#E9A16B]'
                           : 'text-[#A5A19B] hover:text-[#F2F0ED]'
@@ -185,7 +185,7 @@ export function ModerationSection() {
                     {/* Full command reference line inside preview footer */}
                     <div className="mt-5 border-t border-[#373532] pt-4">
                       <p className="text-[11px] text-[#A5A19B]">Command issued</p>
-                      <p className="mt-1 overflow-x-auto font-mono text-xs text-[#F2F0ED] whitespace-nowrap">
+                      <p className="no-scrollbar mt-1 overflow-x-auto font-mono text-xs text-[#F2F0ED] whitespace-nowrap">
                         {scenario.command}
                       </p>
                     </div>
