@@ -71,13 +71,20 @@ export function ModerationSection() {
                       type="button"
                       aria-selected={isActive}
                       onClick={() => setSelectedId(item.id)}
-                      className={`min-h-[40px] sm:min-h-0 cursor-pointer rounded px-3.5 py-2 sm:px-3 sm:py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                      className={`relative min-h-[40px] sm:min-h-0 cursor-pointer rounded px-3.5 py-2 sm:px-3 sm:py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-[color,transform] duration-150 active:scale-[0.97] ${
                         isActive
-                          ? 'bg-[#382B22] text-[#E9A16B]'
+                          ? 'text-[#E9A16B]'
                           : 'text-[#A5A19B] hover:text-[#F2F0ED]'
                       }`}
                     >
-                      {item.label}
+                      {isActive && (
+                        <motion.span
+                          layoutId="moderation-tab-pill"
+                          transition={{ type: 'spring', stiffness: 440, damping: 36 }}
+                          className="absolute inset-0 rounded bg-[#382B22]"
+                        />
+                      )}
+                      <span className="relative z-10">{item.label}</span>
                     </button>
                   );
                 })}
@@ -100,10 +107,10 @@ export function ModerationSection() {
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={scenario.id}
-                    initial={{ opacity: 0, y: 6 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -4 }}
-                    transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                   >
                     {/* Invoked slash command line */}
                     <div className="mb-3 flex items-start gap-2 pl-2 text-xs text-[#A5A19B]">

@@ -79,7 +79,7 @@ export function Hero({ onInvite }: HeroProps) {
             <button
               type="button"
               onClick={onInvite}
-              className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#E9A16B] px-6 py-3 text-sm font-semibold text-[#171717] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#F0B487] sm:min-h-[46px] sm:w-auto"
+              className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#E9A16B] px-6 py-3 text-sm font-semibold text-[#171717] whitespace-nowrap shrink-0 transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#F0B487] active:scale-[0.98] sm:min-h-[46px] sm:w-auto"
             >
               <span>Invite Kitsu</span>
               <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
@@ -87,7 +87,7 @@ export function Hero({ onInvite }: HeroProps) {
 
             <a
               href="#features"
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md border border-[#373532] bg-[#1E1E1E]/95 px-6 py-3 text-sm font-medium text-[#F2F0ED] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#262626] hover:border-[#4A4743] sm:min-h-[46px] sm:w-auto"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md border border-[#373532] bg-[#1E1E1E]/95 px-6 py-3 text-sm font-medium text-[#F2F0ED] whitespace-nowrap shrink-0 transition-[background-color,border-color,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#262626] hover:border-[#4A4743] active:scale-[0.98] sm:min-h-[46px] sm:w-auto"
             >
               <span>Explore Features</span>
               <ArrowDownRight className="h-4 w-4 text-[#A5A19B]" strokeWidth={1.75} />

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Check, Copy, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { KITSU_INVITE_URL, KITSU_SUPPORT_URL } from '../data/kitsuData';
 import { KitsuMark } from './KitsuMark';
 import type { ModalType } from './Navbar';
@@ -105,8 +106,6 @@ export function InfoModals({ activeModal, onClose }: InfoModalsProps) {
     };
   }, [activeModal, onClose]);
 
-  if (!activeModal) return null;
-
   const handleCopy = async (key: string, value: string) => {
     const ok = await copyText(value);
     if (ok) {
@@ -118,16 +117,30 @@ export function InfoModals({ activeModal, onClose }: InfoModalsProps) {
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[#0D0D0D]/80 p-0 backdrop-blur-sm sm:items-center sm:p-6"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="kitsu-modal-title"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      <div className="relative max-h-[90dvh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-t-2xl border border-[#373532] bg-[#1E1E1E] px-5 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-[#F2F0ED] sm:max-h-[88dvh] sm:rounded-lg sm:p-8">
+    <AnimatePresence>
+      {activeModal && (
+        <motion.div
+          key="info-modal-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+          className="fixed inset-0 z-50 flex items-end justify-center bg-[#0D0D0D]/80 p-0 backdrop-blur-sm sm:items-center sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="kitsu-modal-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) onClose();
+          }}
+        >
+          <motion.div
+            key={activeModal}
+            initial={{ opacity: 0, y: 28, scale: 0.985 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 20, scale: 0.985 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="relative max-h-[90dvh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-t-2xl border border-[#373532] bg-[#1E1E1E] px-5 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-[#F2F0ED] sm:max-h-[88dvh] sm:rounded-lg sm:p-8"
+          >
         {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-[#373532] pb-5">
           <div className="flex items-center gap-3">
@@ -155,7 +168,7 @@ export function InfoModals({ activeModal, onClose }: InfoModalsProps) {
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#373532] bg-[#262626] text-[#A5A19B] transition-colors duration-150 hover:text-[#F2F0ED] hover:bg-[#2D2D2D]"
+            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#373532] bg-[#262626] text-[#A5A19B] transition-[background-color,color,transform] duration-150 hover:text-[#F2F0ED] hover:bg-[#2D2D2D] active:scale-[0.94]"
           >
             <X className="h-4 w-4" strokeWidth={1.75} />
           </button>
@@ -173,7 +186,7 @@ export function InfoModals({ activeModal, onClose }: InfoModalsProps) {
                 <button
                   type="button"
                   onClick={() => handleCopy('invite', KITSU_INVITE_URL)}
-                  className="inline-flex min-h-[44px] sm:min-h-[40px] cursor-pointer items-center justify-center gap-2 rounded-md bg-[#E9A16B] px-4 py-2 text-sm font-semibold text-[#171717] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#F0B487]"
+                  className="inline-flex min-h-[44px] sm:min-h-[40px] cursor-pointer items-center justify-center gap-2 rounded-md bg-[#E9A16B] px-4 py-2 text-sm font-semibold text-[#171717] whitespace-nowrap shrink-0 transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#F0B487] active:scale-[0.97]"
                 >
                   {copiedKey === 'invite' ? (
                     <>
@@ -244,7 +257,7 @@ export function InfoModals({ activeModal, onClose }: InfoModalsProps) {
               <a
                 href="#commands"
                 onClick={onClose}
-                className="inline-flex min-h-[44px] w-full items-center justify-center rounded-md border border-[#373532] bg-[#262626] px-4 py-2 text-xs font-medium text-[#F2F0ED] transition-colors duration-150 hover:bg-[#2D2D2D] sm:min-h-[40px] sm:w-auto"
+                className="inline-flex min-h-[44px] w-full items-center justify-center rounded-md border border-[#373532] bg-[#262626] px-4 py-2 text-xs font-medium text-[#F2F0ED] transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#2D2D2D] active:scale-[0.98] sm:min-h-[40px] sm:w-auto"
               >
                 Jump to Commands
               </a>
@@ -264,7 +277,7 @@ export function InfoModals({ activeModal, onClose }: InfoModalsProps) {
                 <button
                   type="button"
                   onClick={() => handleCopy('support', KITSU_SUPPORT_URL)}
-                  className="inline-flex min-h-[44px] sm:min-h-[40px] cursor-pointer items-center justify-center gap-2 rounded-md bg-[#E9A16B] px-4 py-2 text-sm font-semibold text-[#171717] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#F0B487]"
+                  className="inline-flex min-h-[44px] sm:min-h-[40px] cursor-pointer items-center justify-center gap-2 rounded-md bg-[#E9A16B] px-4 py-2 text-sm font-semibold text-[#171717] whitespace-nowrap shrink-0 transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#F0B487] active:scale-[0.97]"
                 >
                   {copiedKey === 'support' ? (
                     <>
@@ -299,7 +312,9 @@ export function InfoModals({ activeModal, onClose }: InfoModalsProps) {
             </div>
           </div>
         )}
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

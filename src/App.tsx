@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { AntiNukeSection } from './components/AntiNukeSection';
 import { AutoModSection } from './components/AutoModSection';
 import { CommandsSection } from './components/CommandsSection';
@@ -16,6 +17,7 @@ export function App() {
   const [activeModal, setActiveModal] = useState<ModalType>(null);
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-dvh bg-[#171717] text-[#F2F0ED]">
       <a
         href="#main-content"
@@ -51,6 +53,7 @@ export function App() {
         onClose={() => setActiveModal(null)}
       />
     </div>
+    </MotionConfig>
   );
 }
 

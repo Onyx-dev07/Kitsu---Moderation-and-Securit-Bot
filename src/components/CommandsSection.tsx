@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Check, Copy, Search, X } from 'lucide-react';
+import { motion } from 'motion/react';
 import {
   BOT_COMMANDS,
   COMMAND_CATEGORIES,
@@ -122,15 +123,22 @@ export function CommandsSection() {
                   type="button"
                   aria-selected={isActive}
                   onClick={() => setActiveCategory(category)}
-                  className={`inline-flex min-h-[42px] sm:min-h-[38px] cursor-pointer items-center gap-1.5 rounded px-3.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                  className={`relative inline-flex min-h-[42px] sm:min-h-[38px] cursor-pointer items-center gap-1.5 rounded px-3.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-[color,transform] duration-150 active:scale-[0.97] ${
                     isActive
-                      ? 'bg-[#382B22] text-[#E9A16B]'
+                      ? 'text-[#E9A16B]'
                       : 'text-[#A5A19B] hover:text-[#F2F0ED]'
                   }`}
                 >
-                  <span>{category}</span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="commands-category-pill"
+                      transition={{ type: 'spring', stiffness: 440, damping: 36 }}
+                      className="absolute inset-0 rounded bg-[#382B22]"
+                    />
+                  )}
+                  <span className="relative z-10">{category}</span>
                   <span
-                    className={`font-mono text-[11px] tabular-nums ${
+                    className={`relative z-10 font-mono text-[11px] tabular-nums ${
                       isActive ? 'text-[#E9A16B]/90' : 'text-[#77736E]'
                     }`}
                   >
@@ -210,7 +218,7 @@ export function CommandsSection() {
                     <button
                       type="button"
                       onClick={() => handleCopy(cmd.name)}
-                      className="group grid w-full cursor-pointer grid-cols-1 gap-2 px-1 py-4.5 text-left transition-colors duration-150 hover:bg-[#1E1E1E] sm:px-3 lg:grid-cols-12 lg:items-baseline lg:gap-6"
+                      className="group grid w-full cursor-pointer grid-cols-1 gap-2 px-1 py-4.5 text-left transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#1E1E1E] active:scale-[0.992] sm:px-3 lg:grid-cols-12 lg:items-baseline lg:gap-6"
                     >
                       {/* Command name + copy indicator */}
                       <div className="flex items-center justify-between gap-3 lg:col-span-3 lg:justify-start">
