@@ -23,33 +23,35 @@ export function Hero({ onInvite }: HeroProps) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        {/* Desktop & tablet right-anchored Naruto backdrop + aligned orange glow */}
+        {/* Desktop & tablet right-anchored Naruto backdrop + centered orange glow */}
         <motion.div
           initial={{ opacity: 0, x: 14 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="hidden md:flex absolute inset-y-0 right-0 w-[60%] lg:w-[52%] items-center justify-center pr-6 lg:pr-14 pb-8"
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="hidden md:flex absolute inset-y-0 right-0 w-[54%] lg:w-[46%] items-center justify-center pr-4 lg:pr-8 pb-6"
         >
-          {/* Warm soft-orange ambient glow centered directly behind Naruto */}
-          <div
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                'radial-gradient(circle at 50% 44%, rgba(233, 161, 107, 0.34) 0%, rgba(56, 43, 34, 0.38) 42%, rgba(23, 23, 23, 0) 72%)',
-            }}
-          />
+          <div className="relative flex h-full max-h-[450px] items-center justify-center">
+            {/* Warm soft-orange ambient glow locked dead-center behind Naruto */}
+            <div
+              className="pointer-events-none absolute -inset-24"
+              style={{
+                background:
+                  'radial-gradient(circle at 50% 45%, rgba(233, 161, 107, 0.36) 0%, rgba(56, 43, 34, 0.36) 40%, rgba(23, 23, 23, 0) 70%)',
+              }}
+            />
 
-          <SafeImage
-            src="/assets/kitsu-naruto-clean.png"
-            alt=""
-            fallbackLabel="Kitsu"
-            eager
-            className="relative h-full max-h-[450px] w-auto object-contain opacity-95 [mask-image:linear-gradient(to_bottom,black_76%,transparent_100%)]"
-          />
+            <SafeImage
+              src="/assets/kitsu-naruto-clean.png"
+              alt=""
+              fallbackLabel="Kitsu"
+              eager
+              className="relative h-full max-h-[450px] w-auto object-contain opacity-95 [mask-image:linear-gradient(to_bottom,black_76%,transparent_100%)]"
+            />
+          </div>
         </motion.div>
 
         {/* Measured horizontal scrim guaranteeing crisp text readability on the left */}
-        <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-[#171717] via-[#171717]/88 via-48% to-transparent" />
+        <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-[#171717] via-[#171717]/86 via-44% to-transparent" />
         {/* Bottom edge settle */}
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#171717] to-transparent" />
       </div>
