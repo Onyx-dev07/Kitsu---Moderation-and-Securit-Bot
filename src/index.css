@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette — Soft Orange & Ash */
+  --color-ash-bg: #171717;
+  --color-ash-secondary: #1E1E1E;
+  --color-ash-surface: #262626;
+  --color-ash-elevated: #2D2D2D;
+  --color-ash-border: #373532;
+
+  --color-ink-primary: #F2F0ED;
+  --color-ink-secondary: #A5A19B;
+  --color-ink-muted: #77736E;
+
+  --color-kitsu: #E9A16B;
+  --color-kitsu-hover: #F0B487;
+  --color-kitsu-soft: #382B22;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Timing */
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background-color: #171717;
+    color: #F2F0ED;
+    font-family: var(--font-sans);
+    letter-spacing: 0.005em;
+    scroll-padding-top: 5.25rem;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #E9A16B;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle dot grid texture for architectural depth without heavy gradients */
+.kitsu-grid-bg {
+  background-image: radial-gradient(rgba(165, 161, 155, 0.1) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

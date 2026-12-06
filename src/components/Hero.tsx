@@ -1,0 +1,130 @@
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import { motion } from 'motion/react';
+import { SafeImage } from './SafeImage';
+
+interface HeroProps {
+  onInvite: () => void;
+}
+
+export function Hero({ onInvite }: HeroProps) {
+  return (
+    <section
+      id="home"
+      className="relative overflow-hidden border-b border-[#373532] bg-[#171717]"
+    >
+      {/* Subtle architectural dot texture */}
+      <div
+        aria-hidden="true"
+        className="kitsu-grid-bg pointer-events-none absolute inset-0 opacity-40 [mask-image:linear-gradient(to_bottom,black_35%,transparent_100%)]"
+      />
+
+      {/* Full-bleed Naruto & Kitsu fox crest background layer */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        {/* Desktop & tablet right-anchored Naruto backdrop + aligned orange glow */}
+        <motion.div
+          initial={{ opacity: 0, x: 14 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="hidden md:flex absolute inset-y-0 right-0 w-[60%] lg:w-[52%] items-center justify-center pr-6 lg:pr-14 pb-8"
+        >
+          {/* Warm soft-orange ambient glow centered directly behind Naruto */}
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(circle at 50% 44%, rgba(233, 161, 107, 0.34) 0%, rgba(56, 43, 34, 0.38) 42%, rgba(23, 23, 23, 0) 72%)',
+            }}
+          />
+
+          <SafeImage
+            src="/assets/kitsu-naruto-clean.png"
+            alt=""
+            fallbackLabel="Kitsu"
+            eager
+            className="relative h-full max-h-[450px] w-auto object-contain opacity-95 [mask-image:linear-gradient(to_bottom,black_76%,transparent_100%)]"
+          />
+        </motion.div>
+
+        {/* Measured horizontal scrim guaranteeing crisp text readability on the left */}
+        <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-[#171717] via-[#171717]/88 via-48% to-transparent" />
+        {/* Bottom edge settle */}
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#171717] to-transparent" />
+      </div>
+
+      <div className="relative mx-auto max-w-[1200px] px-6 py-16 sm:py-24 lg:px-10 lg:py-28">
+        <div className="max-w-2xl">
+          {/* Clean unboxed metadata lead-in */}
+          <p className="flex flex-wrap items-center gap-2.5 text-sm font-medium text-[#E9A16B]">
+            <span>Moderation</span>
+            <span aria-hidden="true" className="text-[#77736E]">·</span>
+            <span>Anti-Nuke</span>
+            <span aria-hidden="true" className="text-[#77736E]">·</span>
+            <span>AutoMod</span>
+          </p>
+
+          <h1 className="mt-5 font-display text-[clamp(2.35rem,4.4vw,3.8rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-[#F2F0ED]">
+            Your Discord. Your Rules. Your Protection.
+          </h1>
+
+          <p className="mt-6 max-w-[54ch] text-base leading-[1.7] text-[#A5A19B] sm:text-[1.0625rem]">
+            Meet Kitsu — your all-in-one Discord companion for smarter moderation,
+            advanced server protection, and automated security. Keep your community
+            organized, protected, and under control.
+          </p>
+
+          <div className="mt-9 flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onClick={onInvite}
+              className="inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-md bg-[#E9A16B] px-6 py-3 text-sm font-semibold text-[#171717] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#F0B487]"
+            >
+              <span>Invite Kitsu</span>
+              <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
+            </button>
+
+            <a
+              href="#features"
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md border border-[#373532] bg-[#1E1E1E]/95 px-6 py-3 text-sm font-medium text-[#F2F0ED] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#262626] hover:border-[#4A4743]"
+            >
+              <span>Explore Features</span>
+              <ArrowDownRight className="h-4 w-4 text-[#A5A19B]" strokeWidth={1.75} />
+            </a>
+          </div>
+
+          {/* Mobile inline Naruto artwork centered in the soft-orange glow */}
+          <div className="mt-10 overflow-hidden rounded-lg border border-[#373532] bg-[#1E1E1E] pt-6 md:hidden">
+            <div
+              className="relative flex justify-center px-6"
+              style={{
+                background:
+                  'radial-gradient(circle at 50% 45%, rgba(233, 161, 107, 0.28) 0%, rgba(30, 30, 30, 0) 70%)',
+              }}
+            >
+              <SafeImage
+                src="/assets/kitsu-naruto-clean.png"
+                alt="Naruto artwork for Kitsu"
+                fallbackLabel="Kitsu"
+                eager
+                className="max-h-72 w-auto object-contain"
+              />
+            </div>
+          </div>
+
+          {/* Quiet unboxed capability summary row */}
+          <div className="mt-10 border-t border-[#373532] pt-5 sm:mt-14">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-[#A5A19B]">
+              <span>Prefix (,) &amp; slash (/) commands</span>
+              <span aria-hidden="true" className="hidden sm:inline text-[#77736E]">·</span>
+              <span>Components V2 interface</span>
+              <span aria-hidden="true" className="hidden sm:inline text-[#77736E]">·</span>
+              <span>Per-server localization</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

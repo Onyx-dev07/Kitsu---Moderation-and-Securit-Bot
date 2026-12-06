@@ -1,0 +1,6 @@
+{
+  "name": "Kitsu",
+  "description": "Your Discord. Your Rules. Your Protection. All-in-one Discord bot for smarter moderation, Anti-Nuke server protection, and AutoMod security.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
