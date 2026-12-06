@@ -124,8 +124,8 @@ export function InfoModals({ activeModal, onClose }: InfoModalsProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-0 z-50 flex items-end justify-center bg-[#0D0D0D]/80 p-0 backdrop-blur-sm sm:items-center sm:p-6"
+          transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-50 flex items-end justify-center bg-[#0A0A0A]/82 p-0 sm:items-center sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="kitsu-modal-title"
@@ -135,11 +135,11 @@ export function InfoModals({ activeModal, onClose }: InfoModalsProps) {
         >
           <motion.div
             key={activeModal}
-            initial={{ opacity: 0, y: 28, scale: 0.985 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.985 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="relative max-h-[90dvh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-t-2xl border border-[#373532] bg-[#1E1E1E] px-5 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-[#F2F0ED] sm:max-h-[88dvh] sm:rounded-lg sm:p-8"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 14 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="relative max-h-[90dvh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-t-2xl border border-[#373532] bg-[#1E1E1E] px-5 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-[#F2F0ED] will-change-transform sm:max-h-[88dvh] sm:rounded-lg sm:p-8"
           >
         {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-[#373532] pb-5">

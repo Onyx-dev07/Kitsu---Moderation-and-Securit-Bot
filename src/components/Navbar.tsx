@@ -128,18 +128,18 @@ export function Navbar({ onOpenModal }: NavbarProps) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-x-0 top-16 bottom-0 z-30 bg-[#0D0D0D]/70 backdrop-blur-xs md:hidden"
+              className="fixed inset-x-0 top-16 bottom-0 z-30 bg-[#0A0A0A]/78 md:hidden"
             />
             <motion.nav
               key="mobile-nav-drawer"
               aria-label="Mobile navigation"
-              initial={{ opacity: 0, y: -12 }}
+              initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-40 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-[#373532] bg-[#1E1E1E] pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:hidden"
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="relative z-40 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-[#373532] bg-[#1E1E1E] pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] will-change-transform md:hidden"
             >
               <div className="flex flex-col gap-1 text-base text-[#F2F0ED]">
                 <a
